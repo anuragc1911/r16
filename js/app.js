@@ -268,12 +268,21 @@
 
   /* ---------------- homes: configuration picker ---------------- */
   const HOMES = ['1,360 – 1,385', '1,755 – 2,000', '2,175 – 2,300'];
+  const NAMES = ['2 BHK', '3 BHK', '3 BHK + Study'];
+  const NOTES = [
+    'The <b>2 BHK</b> is the starting size. The outlines show how much more space the larger homes add.',
+    'A <b>3 BHK</b> starts about <b>29% larger</b> than a 2 BHK.',
+    'A <b>3 BHK + Study</b> starts about <b>60% larger</b> than a 2 BHK, and 24% larger than a 3 BHK.',
+  ];
+  const sizeTabs = $$('#sizeTabs button'), sizeNote = $('#sizeNote');
   const cfgs = $$('.cfg'), sqs = $$('.sq'), scaleArea = $('#scaleArea'), scaleOf = $('#scaleOf');
   function setHome(i, focus) {
     cfgs.forEach((c, j) => { c.classList.toggle('is-on', j === i); c.setAttribute('aria-checked', j === i); c.tabIndex = j === i ? 0 : -1; });
     sqs.forEach((s) => { const k = +s.dataset.i; s.classList.toggle('is-on', k === i); s.classList.toggle('is-in', k < i); });
     scaleArea.textContent = HOMES[i];
-    scaleOf.innerHTML = `0${i + 1} <em>of 03</em>`;
+    scaleOf.textContent = NAMES[i];
+    sizeTabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-pressed', k === i); });
+    if (sizeNote) sizeNote.innerHTML = NOTES[i];
     if (focus) cfgs[i].focus();
   }
   cfgs.forEach((c, i) => {
@@ -286,6 +295,8 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHome(i); }
     });
   });
+  sizeTabs.forEach((t, i) => t.addEventListener('click', () => setHome(i)));
+  sqs.forEach((s) => s.addEventListener('click', () => setHome(+s.dataset.i)));
   setHome(0);
 
   /* ---------------- form ---------------- */
