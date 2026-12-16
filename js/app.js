@@ -8,7 +8,7 @@
      same payload. Nothing is sent from localhost / file previews.
   ------------------------------------------------------------------ */
   const CONFIG = {
-    leadRelayUrl: 'https://script.google.com/macros/s/AKfycbyuCdJgOCY52COcvKlgyPqRaF_E4xxFgIhi1ZiwbWg6RGK9wSNm6lTIb8bQIHaSDSnEOw/exec',
+    leadRelayUrl: 'https://script.google.com/macros/s/AKfycbxulbWAswlnLCYbN_tSXglnxkn_xd_J3vYuF1SgQvM0-X9zh0A66iy4twP7PcRpyGw/exec',
     project: 'Codename The Wright Place',
   };
   const IS_PREVIEW = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) || location.protocol === 'file:';
