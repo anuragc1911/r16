@@ -488,3 +488,13 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}
 .hero-mark{position:relative;display:inline-block;line-height:0}
 .hero-mark .wind{overflow:visible}
 @media (max-width:760px){.wind svg{width:calc(var(--w)*.8)}.wind svg:nth-child(n+8){display:block}}
+
+/* floating WhatsApp button, on every screen size and section */
+.wa{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:61;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,.7,.2,1)}
+.wa svg{width:30px;height:30px;fill:currentColor}
+.wa:focus-visible{outline:3px solid #1D1D1F;outline-offset:3px}
+@media (hover:hover){.wa:hover{transform:scale(1.06)}}
+@media (max-width:760px){
+  .wa{right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:52px}
+}
+@media (prefers-reduced-motion:reduce){.wa{transition:none}}
